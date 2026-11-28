@@ -7,9 +7,20 @@ A small, functional directory of **10 featured companies in Cyprus**, built as a
 ```bash
 npm install
 npm run data:validate
-npm run dev        # local preview
-npm run build      # production build
+npm run dev        # local preview (served at /connecting/)
+npm run build      # production build (base /connecting/ — the deployable artifact)
+npm run lint && npm run typecheck
+npm run test:unit  # Vitest + React Testing Library
+npm run test:e2e   # Playwright against the production build (see below)
 ```
+
+Live site: https://sandy9599.github.io/connecting/ (GitHub Pages, deployed
+by Actions from `main` — see `docs/deployment.md`).
+
+E2E tests rebuild and serve `dist` with `scripts/serve-dist.mjs`, a static
+server that mimics GitHub Pages (mounts at `/connecting/`, serves
+`404.html` on a miss). They do **not** use `vite dev`/`preview`, whose
+fallback would hide routing bugs.
 
 The list and every company profile are driven by one canonical dataset: `data/companies.json`. Nothing is hardcoded in the pages.
 
@@ -20,16 +31,30 @@ Repository: https://github.com/Sandy9599/connecting (public; created 29 Nov 2026
 ```text
 connecting/
   README.md
+  AGENTS.md            # Permanent engineering & design standard for this repo
   docs/
+    upgrade-plan.md      # V3 plan, baseline, acceptance criteria
+    design-system.md     # Tokens, typography, components, deliberate non-choices
+    deployment.md        # Pages/Actions setup, routing strategy, rollback
     interfair-audit.md   # Inter-Fair audit — first text-fetch attempt was blocked, then all five pages were verified live in a browser on 2026-11-29; see the addendum in the file
+    commercial-register-audit.md  # fr-registre-commercial.com reference audit
     data-sources.md      # Source register, selection decisions, known gaps
     data-collection.md   # How the data was collected and how to update it
-    qa-report.md         # Test report
+    qa-report.md         # Test report (V3 release gate + visual review)
+    screenshots/         # Mandatory visual-review screenshots
   data/
     companies.json       # Canonical dataset — exactly 10 companies
   scripts/
     validate-data.mjs    # Schema/count/slug/source validation (npm run data:validate)
-  src/                   # React + TypeScript + Vite app (homepage, /companies/:slug, /about)
+    serve-dist.mjs       # Pages-mimicking static server for e2e + screenshots
+    capture-screenshots.mjs  # Visual-review screenshots
+  src/
+    lib/companies.ts     # Types, canonical data, helpers (getCompany, related, initials)
+    components/          # BrandMark, SiteHeader/Footer, Hero, CompanyCard, CompanyFacts
+    pages/               # Home, CompanyProfile, About, NotFound
+  tests/
+    unit/                # Vitest: dataset + rendering/routing
+    e2e/                 # Playwright: all 10 profiles, direct links, refresh, axe, mobile
   package.json
 ```
 
@@ -41,7 +66,12 @@ Hellenic Bank and Eurobank Cyprus are counted once, as Eurobank Limited — they
 
 ## Design
 
-Original premium B2B editorial style: deep navy `#14283F`, teal `#087F83`, off-white `#F7F9FB`, muted slate `#526477`. Original initials/industry icons only — no copied logos, branding, images or text from Inter-Fair.
+Original premium B2B editorial style: ink `#10243B`, teal `#087F83`,
+canvas `#F7F9FB`, muted slate `#526477`, warm accent `#B58B51` (decorative
+only). Manrope display + Inter body, self-hosted via Fontsource (Latin
+subsets). Original wordmark/node emblem, monograms and Lucide sector icons
+only — no copied logos, branding, images or text from Inter-Fair. Full
+design system: `docs/design-system.md`.
 
 ## Costs
 
