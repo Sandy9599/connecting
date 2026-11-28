@@ -15,12 +15,22 @@ npm run test:e2e   # Playwright against the production build (see below)
 ```
 
 Live site: https://sandy9599.github.io/connecting/ (GitHub Pages, deployed
-by Actions from `main` — see `docs/deployment.md`).
+by Actions from `main` — see `docs/deployment.md`). Deployment is gated:
+lint, typecheck, data validation, unit tests, the production build and
+Playwright e2e must all pass before the deploy job runs.
 
 E2E tests rebuild and serve `dist` with `scripts/serve-dist.mjs`, a static
 server that mimics GitHub Pages (mounts at `/connecting/`, serves
-`404.html` on a miss). They do **not** use `vite dev`/`preview`, whose
-fallback would hide routing bugs.
+prerendered route files with 200, serves `404.html` on a miss). They do
+**not** use `vite dev`/`preview`, whose fallback would hide routing bugs.
+
+The build pre-renders every route to static HTML (`scripts/prerender.mjs`),
+so each company profile returns a genuine HTTP 200 with its content in the
+HTML, plus per-route SEO metadata, `sitemap.xml` and `robots.txt`.
+Lighthouse reports live in `docs/lighthouse/`; the link check in
+`docs/link-check.md`; the Supabase migration plan and the Python
+data-collection engine in `docs/migration-supabase.md` and
+`tools/collector/`.
 
 The list and every company profile are driven by one canonical dataset: `data/companies.json`. Nothing is hardcoded in the pages.
 
@@ -40,8 +50,13 @@ connecting/
     commercial-register-audit.md  # fr-registre-commercial.com reference audit
     data-sources.md      # Source register, selection decisions, known gaps
     data-collection.md   # How the data was collected and how to update it
-    qa-report.md         # Test report (V3 release gate + visual review)
+    qa-report.md         # Test report (V3 + V4 release gates, Lighthouse)
+    link-check.md        # External-link verification (29 Nov 2026)
+    migration-supabase.md  # Supabase migration plan (plan only, not executed)
+    lighthouse/          # Lighthouse JSON reports (desktop + mobile)
     screenshots/         # Mandatory visual-review screenshots
+  tools/
+    collector/           # Python data-collection engine (read-only checker)
   data/
     companies.json       # Canonical dataset — exactly 10 companies
   scripts/

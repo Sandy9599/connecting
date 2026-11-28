@@ -37,7 +37,9 @@ test("T12 scope: no search, filters, payments or signup controls", async ({ page
 for (const company of companies) {
   test(`T06/T07/T08 profile ${company.slug}: direct link, content, refresh`, async ({ page }) => {
     // Direct navigation in a fresh context (new tab equivalent): goto the deep link.
-    await page.goto(`companies/${company.slug}`);
+    // V4: prerendered files must return a genuine HTTP 200, not the 404 fallback.
+    const response = await page.goto(`companies/${company.slug}`);
+    expect(response?.status()).toBe(200);
     await expect(page.getByRole("heading", { level: 1, name: company.display_name })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Sources" })).toBeVisible();
     await expect(page.getByText(/Last checked:/).first()).toBeVisible();
@@ -118,6 +120,37 @@ test("T16 accessibility: no serious/critical axe violations on home, profile, ab
     const serious = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
     expect(serious, `${url}: ${JSON.stringify(serious.map((v) => v.id))}`).toEqual([]);
   }
+});
+
+test("V4 SEO: per-route title, canonical, JSON-LD, sitemap and robots", async ({ page }) => {
+  await page.goto("./");
+  await expect(page).toHaveTitle("Connecting — 10 featured companies in Cyprus");
+  const homeCanonical = await page.locator('link[rel="canonical"]').getAttribute("href");
+  expect(homeCanonical).toBe("https://sandy9599.github.io/connecting/");
+  const homeLd = await page.locator('script[type="application/ld+json"]').first().textContent();
+  expect(homeLd).toContain("ItemList");
+
+  await page.goto("companies/louis-plc");
+  await expect(page).toHaveTitle("Louis plc — Hospitality and tourism in Cyprus | Connecting");
+  const louisCanonical = await page.locator('link[rel="canonical"]').getAttribute("href");
+  expect(louisCanonical).toBe("https://sandy9599.github.io/connecting/companies/louis-plc");
+  const louisLd = await page.locator('script[type="application/ld+json"]').first().textContent();
+  expect(louisLd).toContain('"@type":"Organization"');
+
+  const sitemap = await page.request.get("sitemap.xml");
+  expect(sitemap.status()).toBe(200);
+  expect(await sitemap.text()).toContain("/companies/louis-plc");
+  const robots = await page.request.get("robots.txt");
+  expect(robots.status()).toBe(200);
+  expect(await robots.text()).toContain("sitemap.xml");
+});
+
+test("V4 prerendered HTML: content is in the served HTML, not only after JS runs", async ({ request }) => {
+  const response = await request.get("companies/remedica");
+  expect(response.status()).toBe(200);
+  const html = await response.text();
+  expect(html).toContain("Remedica Ltd");
+  expect(html).toContain("Pharmaceuticals");
 });
 
 test("T17 reduced motion: content stays visible", async ({ page }) => {

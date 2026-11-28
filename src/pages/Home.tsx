@@ -2,11 +2,14 @@ import { Link } from "react-router-dom";
 import { ArrowRight, BookOpen } from "lucide-react";
 import { Hero } from "../components/Hero";
 import { CompanyCard } from "../components/CompanyCard";
+import { RouteMeta } from "../components/RouteMeta";
 import { companies } from "../lib/companies";
+import { routeMeta } from "../lib/seo";
 
 export function Home() {
   return (
     <>
+      <RouteMeta meta={routeMeta("/")!} />
       <Hero />
       <section id="companies" className="directory" aria-labelledby="companies-heading">
         <div className="section-heading">

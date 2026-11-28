@@ -1,0 +1,216 @@
+{
+  "bank-of-cyprus|website|https://www.bankofcyprus.com.cy": {
+    "status": 200,
+    "final_url": "https://www.bankofcyprus.com",
+    "title": "\u03a4\u03c1\u03ac\u03c0\u03b5\u03b6\u03b1 \u039a\u03cd\u03c0\u03c1\u03bf\u03c5 | \u03a4\u03c1\u03b1\u03c0\u03b5\u03b6\u03b9\u03ba\u03ad\u03c2 \u03a5\u03c0\u03b7\u03c1\u03b5\u03c3\u03af\u03b5\u03c2 & \u03a7\u03c1\u03b7\u03bc\u03b1\u03c4\u03bf\u03b4\u03bf\u03c4\u03b9\u03ba\u03ad\u03c2 \u039b\u03cd\u03c3\u03b5\u03b9\u03c2 - Bank of Cyprus",
+    "sha256": "10bf067a60e963d1"
+  },
+  "bank-of-cyprus|source:Bank of Cyprus|https://www.bankofcyprus.com/en-gb/contact_us/privacy-notice/": {
+    "status": 200,
+    "final_url": "https://www.bankofcyprus.com/en-gb/contact_us/privacy-notice/",
+    "title": "Bank of Cyprus Privacy Statement - Bank of Cyprus",
+    "sha256": "59cee5a16ba1d406"
+  },
+  "bank-of-cyprus|source:Wikipedia|https://en.wikipedia.org/wiki/Bank_of_Cyprus": {
+    "status": 429,
+    "final_url": "https://en.wikipedia.org/wiki/Bank_of_Cyprus",
+    "title": "Wikimedia Error",
+    "sha256": "f697b3b848209238"
+  },
+  "cpo-group|website|https://cpogroup.cy": {
+    "status": 200,
+    "final_url": "https://cpogroup.cy/",
+    "title": "Home - CPO Costas Papaellinas Organization\u200b",
+    "sha256": "a95149ec14aa7c3a"
+  },
+  "cpo-group|source:CPO Group|https://cpogroup.cy/who-we-are/": {
+    "status": 200,
+    "final_url": "https://cpogroup.cy/who-we-are/",
+    "title": "Who we are - CPO Costas Papaellinas Organization\u200b",
+    "sha256": "0ec4c608fa497e84"
+  },
+  "cpo-group|source:companiesregistry.cy (Cyprus company registry mirror)|https://companiesregistry.cy/company-details/c-a-papaellinas-group-ltd-684/": {
+    "status": 200,
+    "final_url": "https://companiesregistry.cy/company-details/c-a-papaellinas-group-ltd-684/",
+    "title": "C.A PAPAELLINAS GROUP LTD - CompaniesRegistry.cy",
+    "sha256": "e2db683c3e3cde4d"
+  },
+  "cyprus-airways|website|https://www.cyprusairways.com": {
+    "status": 0,
+    "final_url": "https://www.cyprusairways.com",
+    "title": "",
+    "sha256": "",
+    "error": "HTTPSConnectionPool(host='www.cyprusairways.com', port=443): Read timed out. (read timeout=20)"
+  },
+  "cyprus-airways|source:Cyprus Airways|https://www.cyprusairways.com/en/our-story": {
+    "status": 200,
+    "final_url": "https://www.cyprusairways.com/en/our-story",
+    "title": "Our Story | Cyprus Airways",
+    "sha256": "66bfea271d7cb572"
+  },
+  "cyprus-airways|source:Cyprus Airways|https://www.cyprusairways.com/en/passenger-rights": {
+    "status": 200,
+    "final_url": "https://www.cyprusairways.com/en/passenger-rights",
+    "title": "Passenger Rights | Cyprus Airways",
+    "sha256": "c03ca95acf9b6389"
+  },
+  "cyprus-airways|source:European Regions Airline Association|https://www.eraa.org/members/cyprus-airways/": {
+    "status": 200,
+    "final_url": "https://www.eraa.org/members/cyprus-airways/",
+    "title": "Cyprus Airways \u2013 ERAA",
+    "sha256": "a41730526757f7e3"
+  },
+  "eurobank-limited|website|https://www.eurobank.com.cy": {
+    "status": 403,
+    "final_url": "https://www.eurobank.com.cy/",
+    "title": "Access Denied",
+    "sha256": "3f6d068362009e42"
+  },
+  "eurobank-limited|source:Eurobank Limited|https://www.eurobank.com.cy/en-US/faq/integration/common-customers": {
+    "status": 403,
+    "final_url": "https://www.eurobank.com.cy/en-US/faq/integration/common-customers",
+    "title": "Access Denied",
+    "sha256": "3870c74d9ce0d0d4"
+  },
+  "eurobank-limited|source:Eurobank Limited|https://www.eurobank.com.cy/en-us/news/important-notice": {
+    "status": 403,
+    "final_url": "https://www.eurobank.com.cy/en-us/news/important-notice",
+    "title": "Access Denied",
+    "sha256": "7632a85952c46ce9"
+  },
+  "eurobank-limited|source:Athens Stock Exchange (Euronext)|https://athens.euronext.com/en/node/960701": {
+    "status": 200,
+    "final_url": "https://athens.euronext.com/en/node/960701",
+    "title": "Announcement - Merger of Hellenic Bank with Eurobank Cyprus | Euronext Athens",
+    "sha256": "66b43aace2ac4ea7"
+  },
+  "logicom|website|https://www.logicom.net": {
+    "status": 200,
+    "final_url": "https://www.logicom.net/",
+    "title": "Logicom Group",
+    "sha256": "9ca8cc66e6be945a"
+  },
+  "logicom|source:Logicom|https://www.logicom.net/about-us/our-presence/": {
+    "status": 200,
+    "final_url": "https://www.logicom.net/about-us/our-presence/",
+    "title": "Our Presence - Logicom Group",
+    "sha256": "b75dc389f9dd8365"
+  },
+  "logicom|source:Logicom|https://www.logicom.net/media/14029/csr-report-2021-finalv280222.pdf": {
+    "status": 200,
+    "final_url": "https://www.logicom.net/media/14029/csr-report-2021-finalv280222.pdf",
+    "title": "",
+    "sha256": "77c42788e0ce5bb7"
+  },
+  "louis-plc|website|https://www.louisplc.com": {
+    "status": 200,
+    "final_url": "https://www.louisplc.com/en/",
+    "title": "Louis PLC",
+    "sha256": "60f527ea154a6a32"
+  },
+  "louis-plc|source:Louis plc|https://www.louisplc.com/en/company-profile/": {
+    "status": 200,
+    "final_url": "https://www.louisplc.com/en/company-profile/",
+    "title": "Company Profile \u2013 Louis PLC",
+    "sha256": "53eb9bf26b4b5145"
+  },
+  "louis-plc|source:Louis plc|https://www.louisplc.com/en/activities/": {
+    "status": 200,
+    "final_url": "https://www.louisplc.com/en/activities/",
+    "title": "Activities \u2013 Louis PLC",
+    "sha256": "6ef984c83ef5694f"
+  },
+  "louis-plc|source:FinancialReports.eu|https://financialreports.eu/companies/louis-plc/": {
+    "status": 0,
+    "final_url": "https://financialreports.eu/companies/louis-plc/",
+    "title": "",
+    "sha256": "",
+    "error": "Response ended prematurely"
+  },
+  "medochemie|website|https://www.medochemie.com": {
+    "status": 0,
+    "final_url": "https://www.medochemie.com",
+    "title": "",
+    "sha256": "",
+    "error": "HTTPSConnectionPool(host='www.medochemie.com', port=443): Max retries exceeded with url: / (Caused by ProxyError('Unable to connect to proxy', RemoteDisconnected('Remote end closed connection without response')))"
+  },
+  "medochemie|source:Medochemie|https://www.medochemie.com/ContactUs.aspx": {
+    "status": 0,
+    "final_url": "https://www.medochemie.com/ContactUs.aspx",
+    "title": "",
+    "sha256": "",
+    "error": "HTTPSConnectionPool(host='www.medochemie.com', port=443): Max retries exceeded with url: /ContactUs.aspx (Caused by ProxyError('Unable to connect to proxy', RemoteDisconnected('Remote end closed connection without response')))"
+  },
+  "medochemie|source:Wikipedia|https://en.wikipedia.org/wiki/Medochemie": {
+    "status": 429,
+    "final_url": "https://en.wikipedia.org/wiki/Medochemie",
+    "title": "Wikimedia Error",
+    "sha256": "c9f2a6cac2d840d9"
+  },
+  "petrolina|website|https://www.petrolina.com.cy": {
+    "status": 200,
+    "final_url": "https://www.petrolina.com.cy/el/home",
+    "title": "Petrolina",
+    "sha256": "f31cda5d0b4fa024"
+  },
+  "petrolina|source:Petrolina|https://www.petrolina.com.cy/en/privacy-policy-mypetrolina": {
+    "status": 200,
+    "final_url": "https://www.petrolina.com.cy/en/privacy-policy-mypetrolina",
+    "title": "Petrolina",
+    "sha256": "6a1d49277d3cdf8d"
+  },
+  "petrolina|source:Petrolina|https://www.petrolina.com.cy/en/terms-of-use-eng": {
+    "status": 200,
+    "final_url": "https://www.petrolina.com.cy/en/terms-of-use-eng",
+    "title": "Petrolina",
+    "sha256": "c059c6fc36e0cfb1"
+  },
+  "petrolina|source:Wikipedia|https://en.wikipedia.org/wiki/Petrolina_(company)": {
+    "status": 429,
+    "final_url": "https://en.wikipedia.org/wiki/Petrolina_(company)",
+    "title": "Wikimedia Error",
+    "sha256": "35cf59cdd74ef0ba"
+  },
+  "remedica|website|https://www.remedica.eu": {
+    "status": 200,
+    "final_url": "https://www.remedica.eu/",
+    "title": "Remedica \u2013 Global Generics Manufacturer",
+    "sha256": "620512c8708eb92a"
+  },
+  "remedica|source:Remedica|http://www.remedica.eu/privacy-policy/": {
+    "status": 200,
+    "final_url": "https://www.remedica.eu/privacy-policy/",
+    "title": "Privacy Policy - Remedica",
+    "sha256": "5c0177a20f1c5fe1"
+  },
+  "remedica|source:Remedica|https://www.remedica.eu/wp-content/uploads/2026/06/B2B-PRODUCT-LIST-2026-A3-BRANDED-DIGITAL.pdf": {
+    "status": 200,
+    "final_url": "https://www.remedica.eu/wp-content/uploads/2026/06/B2B-PRODUCT-LIST-2026-A3-BRANDED-DIGITAL.pdf",
+    "title": "",
+    "sha256": "ea9833fe26c2113b"
+  },
+  "remedica|source:Europages|https://www.europages.co.uk/REMEDICA-LTD/00000003997835-267529001.html": {
+    "status": 200,
+    "final_url": "https://www.europages.co.uk/REMEDICA-LTD/00000003997835-267529001.html",
+    "title": "REMEDICA LTD | Medicine and health | Europages",
+    "sha256": "e0a7a0fa2700ba0c"
+  },
+  "vassiliko-cement-works|website|https://www.vassiliko.com": {
+    "status": 200,
+    "final_url": "https://www.vassiliko.com/",
+    "title": "Vassiliko Cement Works Public Company Ltd - Home",
+    "sha256": "22699307cdf1b66d"
+  },
+  "vassiliko-cement-works|source:Vassiliko Cement Works|https://www.vassiliko.com/en/the-company/policies/privacy-policy": {
+    "status": 200,
+    "final_url": "https://www.vassiliko.com/en/the-company/policies/privacy-policy",
+    "title": "Vassiliko Cement Works Public Company Ltd - Privacy Policy",
+    "sha256": "b5e7c14cf6a4a75f"
+  },
+  "vassiliko-cement-works|source:International EPD System (Environdec)|https://api.prod.environdec.com/api/v1/EPDLibrary/Files/EPDs/d30628f7-c925-4b0e-d122-08ddd8d1802b/Documents": {
+    "status": 200,
+    "final_url": "https://api.prod.environdec.com/api/v1/EPDLibrary/Files/EPDs/d30628f7-c925-4b0e-d122-08ddd8d1802b/Documents",
+    "title": "",
+    "sha256": "ee7e8012049a9f2d"
+  }
+}

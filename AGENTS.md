@@ -1,7 +1,8 @@
 # AGENTS.md — Connecting (permanent engineering & design standard)
 
-Playbook V3 (29 Nov 2026). This file is the standing instruction for any
-agent working in this repository. Follow it; do not improvise around it.
+Playbook V3 (29 Nov 2026), upgraded to V4 the same day. This file is the
+standing instruction for any agent working in this repository. Follow it;
+do not improvise around it.
 
 ## Scope (never expand without owner approval)
 - Exactly 10 distinct, real Cyprus companies, alphabetical, curated — not a
@@ -18,8 +19,13 @@ agent working in this repository. Follow it; do not improvise around it.
 React 18 + TypeScript + Vite 5 + React Router 6. Plain CSS design system
 (tokens in `src/index.css` — no Tailwind). Lucide React icons only.
 Fonts: Fontsource Manrope + Inter, **Latin subsets only**.
+SEO: react-helmet-async (per-route title/description/canonical/OG/JSON-LD,
+client + prerender). Motion: `motion` (framer-motion successor) for subtle
+fade only, always respecting `prefers-reduced-motion`.
 Tests: Vitest + React Testing Library (unit), Playwright + @axe-core/playwright
-(e2e). ESLint + Prettier.
+(e2e), Lighthouse 12 (see `docs/lighthouse/`). ESLint + Prettier.
+Data tooling: Python collector in `tools/collector/` (read-only checker;
+never writes to `data/companies.json`).
 
 ## Commands (release gate — all must pass)
 ```bash
@@ -31,27 +37,50 @@ npm run test:unit
 npm run build
 npm run test:e2e
 ```
-`npm run build` uses the fixed base `/connecting/` (see `vite.config.ts`).
+`npm run build` uses the fixed base `/connecting/` (see `vite.config.ts`)
+and runs `scripts/prerender.mjs` after `vite build` (see Routing).
 E2E runs against the production build via `scripts/serve-dist.mjs`, a static
 server that mimics GitHub Pages (mounts `dist` at `/connecting/`, serves
-`404.html` on a miss). Never “verify” with `vite dev` or `vite preview` alone
-— their fallback hides routing bugs. Screenshots:
+prerendered route files with 200, serves `404.html` with 404 on a miss).
+Never “verify” with `vite dev` or `vite preview` alone — their fallback
+hides routing bugs. Screenshots:
 `node scripts/capture-screenshots.mjs` → `docs/screenshots/`; inspect them
-visually before release.
+visually before release. Lighthouse: run against the local `serve-dist`
+server (see `docs/qa-report.md`); desktop preset and default mobile
+emulation both; report real scores, never claim a score you did not run.
 
 ## Deployment (one active path)
 GitHub Pages via Actions — see `docs/deployment.md`. Workflow:
-`.github/workflows/deploy.yml` (push to `main` deploys). Environment
-`github-pages` is set to No restriction. The `gh-pages` branch is an inactive
-fallback — do not activate it and do not delete it without owner approval.
-Workflow files cannot be pushed via the Muse GitHub connector API (403);
-if one needs changing, use an explicitly authorized browser step.
+`.github/workflows/deploy.yml`. Two jobs: `quality` (lint, typecheck,
+data validation, unit tests, production build, Playwright e2e) must pass
+before `deploy` runs; `deploy` only uploads the built `dist/`. A push to
+`main` deploys. Environment `github-pages` is set to No restriction. The
+`gh-pages` branch is an inactive fallback — do not activate it and do not
+delete it without owner approval. Workflow files cannot be pushed via the
+Muse GitHub connector API (403); if one needs changing, use an explicitly
+authorized browser step.
 
-## Routing (proven — do not switch for style)
-BrowserRouter with `basename={import.meta.env.BASE_URL}` + `dist/404.html`
-copied from `index.html`. Deep links return HTTP 404 status with the correct
-content on Pages (documented limitation). The regression test is the
-parameterized Playwright profile test (direct link + refresh for all ten).
+## Routing + prerendering (SSG — V4)
+BrowserRouter with `basename={import.meta.env.BASE_URL}` on the client;
+`src/entry-server.tsx` + `scripts/prerender.mjs` render every route to a
+real HTML file at build time (`dist/index.html`, `dist/about/index.html`,
+`dist/companies/<slug>/index.html`, `dist/404.html`). Every valid profile
+returns a genuine HTTP 200 on Pages. The V3 limitation (deep links served
+`404.html` with a 404 status) is fixed and must not regress: the
+parameterized Playwright profile test asserts `response.status() === 200`
+for all ten, and a dedicated test asserts the company name is present in
+the raw served HTML (not only after JS runs). `main.tsx` uses
+`hydrateRoot` (not `createRoot`) so the prerendered HTML is hydrated.
+`serve-dist.mjs` maps extensionless deep links to their `index.html`
+(directory check included) — do not reintroduce an SPA fallback.
+
+## SEO (V4)
+Per-route metadata lives in `src/lib/seo.ts` (`routeMeta` / `notFoundMeta`)
+and is rendered by `src/components/RouteMeta.tsx` (react-helmet-async):
+title, description, canonical, Open Graph, Twitter card, JSON-LD
+(`ItemList` on home, `Organization` on profiles). `public/sitemap.xml`
+lists all 12 URLs; `public/robots.txt` points at it. When a route is
+added, add its meta, its sitemap entry, and its e2e assertion.
 
 ## Data rules
 - Edit only `data/companies.json`, then run `npm run data:validate`.

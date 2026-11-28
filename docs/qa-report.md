@@ -98,8 +98,91 @@
 ### Known issues / limitations (V3)
 - Deep links on Pages return HTTP 404 status with the correct rendered
   content (Pages serves `404.html`). Documented in `docs/deployment.md`.
+  **Fixed in V4** (see below).
 - No Lighthouse run was performed in this environment; performance claims
   are not made. Bundle: JS 212 kB / gzip 67 kB.
 - External link *reachability* (whether each company site responds) was not
   re-checked in this run; only URL validity and company association were
   asserted. Last full source recheck remains 29 Nov 2026.
+  **Checked in V4** (see `docs/link-check.md`).
+
+---
+
+## V4 upgrade (29 Nov 2026)
+
+### What changed
+- Static pre-rendering (SSG): `src/entry-server.tsx` +
+  `scripts/prerender.mjs` render all 12 routes to real HTML at build time;
+  every valid profile now returns a genuine HTTP 200 (V3 404-status
+  limitation fixed). Client hydrates with `hydrateRoot`.
+- SEO: per-route title/description/canonical/OG/JSON-LD via
+  react-helmet-async (`src/lib/seo.ts`, `src/components/RouteMeta.tsx`),
+  plus `public/sitemap.xml` (12 URLs) and `public/robots.txt`.
+- Visual: `motion` fade-in on the hero and company cards, always
+  respecting `prefers-reduced-motion` (no other design-token changes).
+- GitHub Actions quality gates: `quality` job (lint, typecheck, data
+  validation, unit, build, Playwright e2e) must pass before `deploy`
+  (see `docs/deployment.md`; workflow file updated via the GitHub web UI,
+  because the connector API returns 403 on workflow files).
+- Link verification: all 35 URLs checked — see `docs/link-check.md`
+  (27 × 200, 2 × 429, 4 × 403 bot blocks, 2 × curl-000; no dead links).
+- Migration plan + Python collector: `docs/migration-supabase.md`,
+  `tools/collector/` (runnable, read-only; first report
+  `tools/collector/reports/2026-11-29.md`).
+
+### Release gate (local, Node 24.22.1)
+| Command | Result |
+|---|---|
+| `npm ci` | pass |
+| `npm run data:validate` | pass — 10 companies |
+| `npm run lint` | pass |
+| `npm run typecheck` | pass |
+| `npm run test:unit` | pass — 16/16 (incl. new `tests/unit/seo.test.ts`) |
+| `npm run build` | pass — vite build + prerender (13 files: 12 routes + 404) |
+| `npm run test:e2e` | pass — 22/22 (incl. HTTP-200 assertions for all 10 profiles, SEO test, raw-HTML content test) |
+
+### Bugs found and fixed during this run
+1. **react-helmet-async is CommonJS** — Vite SSR failed to load it
+   (`Named export 'HelmetProvider' not found`). Fix: `ssr.noExternal`
+   for it in `vite.config.ts`.
+2. **Unit tests rendered `<App/>` without `<HelmetProvider/>`** —
+   Helmet crashed in jsdom. Fix: wrap the test render in HelmetProvider
+   (the real bug was the missing provider in the test harness, not the app).
+3. **`serve-dist.mjs` crashed with EISDIR on deep links** — it tried to
+   read a prerendered route directory as a file. Fix: map a directory (or
+   a missing extensionless path) to its `index.html`; serve 404 only on a
+   real miss. Regression: e2e now asserts 200 for every profile.
+4. **Duplicate `<meta name="description">`** — the template carried a
+   generic description and Helmet added a per-route one. Fix: removed the
+   generic tag from `index.html`; meta now comes only from RouteMeta.
+5. **Lighthouse via `npx`** installed lighthouse 13 and ignored
+   `--chrome-path`. Fix: run the project's local binary
+   (`./node_modules/.bin/lighthouse`, v12.8.2) with `CHROME_PATH` set to
+   the Playwright Chromium.
+
+### Lighthouse (run locally against the production build, 29 Nov 2026)
+Raw reports: `docs/lighthouse/` (home-desktop.json,
+home-mobile.json, louis-profile-mobile.json).
+| Page / preset | Performance | Accessibility | Best practices | SEO |
+|---|---|---|---|---|
+| Home, desktop (`--preset=desktop`) | **99** | **100** | **96** | **100** |
+| Home, mobile (default emulation) | **76** | **100** | **96** | **100** |
+| Louis plc profile, mobile | **79** | **100** | **96** | **100** |
+- Mobile performance is throttled-CPU bound in this VM (LCP 3.7–3.8s
+  under 4× CPU throttling; desktop LCP element 830ms, CLS 0). The
+  remaining desktop opportunity is ~240ms render-blocking resources and
+  ~150 KiB unused JS (React + router bundle on first load).
+- Best practices 96 locally is the `http://127.0.0.1` origin (Lighthouse
+  flags non-HTTPS); the live site is served over HTTPS, where this check
+  clears.
+
+### Known issues / limitations (V4)
+- The `quality` job in CI has not yet been observed passing on GitHub
+  Actions at report time — the workflow file is applied via the web UI
+  after this push; the first green run must be confirmed before the
+  release is called complete (see release checklist in the final report).
+- Lighthouse mobile scores were measured on this shared VM, not on a
+  reference device; treat them as indicative, not as a device guarantee.
+- External-link verdicts rely on curl + search-index crawls for the
+  blocked sites (see `docs/link-check.md`); a 403/429 is recorded as a
+  bot block, never as proof the page is gone.

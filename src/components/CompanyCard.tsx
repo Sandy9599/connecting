@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { motion, useReducedMotion } from "motion/react";
 import {
   ArrowRight,
   BedDouble,
@@ -39,8 +40,12 @@ export function CompanyMonogram({ name }: { name: string }) {
 }
 
 export function CompanyCard({ company }: { company: Company }) {
+  const reduceMotion = useReducedMotion();
+  const fade = reduceMotion
+    ? {}
+    : { initial: { opacity: 0, y: 8 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.35 } };
   return (
-    <article className="card">
+    <motion.article className="card" {...fade}>
       <div className="card-top">
         <CompanyMonogram name={company.display_name} />
         <span className="sector-label">
@@ -58,6 +63,6 @@ export function CompanyCard({ company }: { company: Company }) {
       >
         View profile <ArrowRight size={16} aria-hidden="true" />
       </Link>
-    </article>
+    </motion.article>
   );
 }

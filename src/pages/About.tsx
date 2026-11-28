@@ -1,6 +1,10 @@
+import { RouteMeta } from "../components/RouteMeta";
+import { routeMeta } from "../lib/seo";
+
 export function About() {
   return (
     <article className="detail-page">
+      <RouteMeta meta={routeMeta("/about")!} />
       <p className="eyebrow">About</p>
       <h1>About Connecting</h1>
       <p className="lede">

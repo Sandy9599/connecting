@@ -4,11 +4,15 @@
 - **Host:** GitHub Pages, project site `https://sandy9599.github.io/connecting/`
 - **Source:** GitHub Actions (Settings → Pages → Source: GitHub Actions).
 - **Workflow:** `.github/workflows/deploy.yml` — on push to `main` or manual
-  dispatch; Node 20; `npm ci`; `npm run data:validate`; `tsc -b`;
-  `vite build --base=/connecting/`; `cp dist/index.html dist/404.html`;
-  `actions/configure-pages@v5`, `upload-pages-artifact@v3` (path `dist`),
-  `deploy-pages@v4`. Permissions: `contents: read`, `pages: write`,
-  `id-token: write`. Concurrency group `pages`, no cancel-in-progress.
+  dispatch; Node 20; two jobs. `quality` runs, in order: `npm ci`,
+  `npm run data:validate`, `npm run lint`, `npm run typecheck`,
+  `npm run test:unit`, `npm run build` (vite build + prerender),
+  `npx playwright install --with-deps chromium`, `npm run test:e2e`, then
+  `actions/upload-pages-artifact@v3` (path `dist`) — only if every gate
+  passed. `deploy` (`needs: quality`) runs `actions/deploy-pages@v4`.
+  Permissions: `contents: read`, `pages: write`, `id-token: write`.
+  Concurrency group `pages`, no cancel-in-progress. A failing gate blocks
+  the deploy; the run shows which step failed.
 - **Environment:** `github-pages`, deployment branches set to **No restriction**
   (main was initially blocked by environment protection rules; fixed 29 Nov
   2026 via Settings → Environments).
@@ -16,17 +20,22 @@
   `npm run build` always produces the deployable artifact. The router uses
   `BrowserRouter basename={import.meta.env.BASE_URL}`.
 
-## Routing strategy (chosen and proven)
-BrowserRouter + basename + `dist/404.html` (a copy of `index.html`).
-GitHub Pages serves `404.html` for unknown paths, so a direct deep link such
-as `/connecting/companies/louis-plc` loads the app, which then renders the
-right profile. This was verified live for a profile, and locally by the
-Playwright regression suite against `scripts/serve-dist.mjs`, a static server
-that mimics Pages (mounts `dist` at `/connecting/`, serves `404.html` on a
-miss, no SPA fallback). Hash routing was considered and rejected: the current
-approach already passes genuine production tests, and clean URLs are
-preferable. Limitation: a deep link returns HTTP 404 status with the correct
-content (Pages behaviour) — documented, not hidden.
+## Routing strategy (V4 — static pre-rendering / SSG)
+`src/entry-server.tsx` + `scripts/prerender.mjs` render every route to a
+real HTML file at build time: `dist/index.html`, `dist/about/index.html`,
+`dist/companies/<slug>/index.html` (all ten), and `dist/404.html` (the
+not-found page). GitHub Pages therefore serves each valid profile with a
+genuine HTTP 200 and its full content in the HTML — no JavaScript needed
+to see it. The client uses `hydrateRoot` (see `src/main.tsx`) and
+BrowserRouter with `basename={import.meta.env.BASE_URL}` for navigation
+after load. Unknown paths still serve `dist/404.html` with a 404 status.
+Verified locally by the Playwright regression suite against
+`scripts/serve-dist.mjs`, which maps extensionless deep links to their
+`index.html` (directory check included) and serves `404.html` only on a
+real miss — no SPA fallback. The V3 limitation (deep links returned 404
+status with correct content) is fixed; the e2e suite asserts
+`response.status() === 200` for all ten profiles. Hash routing was
+considered and rejected: clean URLs are preferable and now fully served.
 
 ## The `gh-pages` branch
 Created 29 Nov 2026 as a fallback while the Actions path was being fixed. It

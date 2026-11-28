@@ -3,8 +3,10 @@
     "@fontsource/inter": "^5.3.0",
     "@fontsource/manrope": "^5.3.0",
     "lucide-react": "^1.83.0",
+    "motion": "^12.43.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
+    "react-helmet-async": "^2.0.5",
     "react-router-dom": "^6.28.0"
   },
   "devDependencies": {
@@ -18,6 +20,7 @@
     "@vitejs/plugin-react": "^4.3.3",
     "eslint": "^9.39.5",
     "jsdom": "^26.1.0",
+    "lighthouse": "^12.8.2",
     "prettier": "^3.10.1",
     "typescript": "^5.6.3",
     "typescript-eslint": "^8.74.0",
@@ -27,7 +30,7 @@
   "name": "connecting",
   "private": true,
   "scripts": {
-    "build": "tsc -b && vite build && cp dist/index.html dist/404.html",
+    "build": "tsc -b && vite build && node scripts/prerender.mjs",
     "data:validate": "node scripts/validate-data.mjs",
     "dev": "vite",
     "preview": "vite preview",
@@ -35,7 +38,9 @@
     "typecheck": "tsc -b --noEmit",
     "test:unit": "vitest run",
     "test:e2e": "playwright test",
-    "serve:dist": "node scripts/serve-dist.mjs"
+    "serve:dist": "node scripts/serve-dist.mjs",
+    "prerender": "node scripts/prerender.mjs",
+    "lighthouse": "lighthouse"
   },
   "type": "module",
   "version": "0.1.0"

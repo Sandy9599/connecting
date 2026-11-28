@@ -2,7 +2,9 @@ import { Link, useParams } from "react-router-dom";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { CompanyMonogram, SectorIcon } from "../components/CompanyCard";
 import { CompanyFacts, SourceList } from "../components/CompanyFacts";
+import { RouteMeta } from "../components/RouteMeta";
 import { getCompany, relatedCompanies } from "../lib/companies";
+import { routeMeta } from "../lib/seo";
 import { NotFound } from "./NotFound";
 
 export function CompanyProfile() {
@@ -14,6 +16,7 @@ export function CompanyProfile() {
 
   return (
     <article className="profile">
+      <RouteMeta meta={routeMeta(`/companies/${company.slug}`)!} />
       <nav className="breadcrumbs" aria-label="Breadcrumb">
         <Link to="/">
           <ArrowLeft size={15} aria-hidden="true" /> Companies

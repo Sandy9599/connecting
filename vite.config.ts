@@ -7,4 +7,7 @@ import react from "@vitejs/plugin-react";
 export default defineConfig({
   base: "/connecting/",
   plugins: [react()],
+  // react-helmet-async is CommonJS; bundle it for SSR so its named exports
+  // resolve when scripts/prerender.mjs loads the server entry.
+  ssr: { noExternal: ["react-helmet-async"] },
 });

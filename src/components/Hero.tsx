@@ -1,10 +1,13 @@
+import { motion, useReducedMotion } from "motion/react";
 import { ArrowDown, Building2, MapPin, ShieldCheck } from "lucide-react";
 import { companies, LAST_CHECKED } from "../lib/companies";
 
 /** Editorial hero: dark ink panel, local network motif, truthful facts strip. */
 export function Hero() {
+  const reduceMotion = useReducedMotion();
+  const fade = reduceMotion ? {} : { initial: { opacity: 0, y: 10 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.45 } };
   return (
-    <section className="hero" aria-labelledby="hero-heading">
+    <motion.section className="hero" aria-labelledby="hero-heading" {...fade}>
       <svg className="hero-motif" viewBox="0 0 600 220" aria-hidden="true" focusable="false">
         <g fill="none" stroke="#ffffff" strokeOpacity="0.14" strokeWidth="1.2">
           <path d="M40 170 L160 90 L300 140 L430 60 L560 120" />
@@ -52,6 +55,6 @@ export function Hero() {
           <dd>Source-backed · checked {LAST_CHECKED}</dd>
         </div>
       </dl>
-    </section>
+    </motion.section>
   );
 }
