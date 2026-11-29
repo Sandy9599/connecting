@@ -159,6 +159,15 @@
    `--chrome-path`. Fix: run the project's local binary
    (`./node_modules/.bin/lighthouse`, v12.8.2) with `CHROME_PATH` set to
    the Playwright Chromium.
+6. **CI T16 axe contrast failure (real bug, caught by the new gate)** —
+   runs #6/#7 failed with a serious contrast violation (3.53:1, fg
+   #329598 on #fefefe) on the Vassiliko card link. Root cause: the
+   `motion` fade animated opacity 0→1, so at scan time the link was at
+   ~70% opacity and its effective colour blended toward white. Fix
+   (commit d8b92c1): entrance motion is transform-only (no opacity) in
+   Hero and CompanyCard, and T16 waits 700ms for motion to settle
+   before scanning. Verified locally 3× (22/22 each) and in CI run #8
+   (22/22). The gate did its job: the broken deploy never shipped.
 
 ### Lighthouse (run locally against the production build, 29 Nov 2026)
 Raw reports: `docs/lighthouse/` (home-desktop.json,
@@ -177,10 +186,14 @@ home-mobile.json, louis-profile-mobile.json).
   clears.
 
 ### Known issues / limitations (V4)
-- The `quality` job in CI has not yet been observed passing on GitHub
-  Actions at report time — the workflow file is applied via the web UI
-  after this push; the first green run must be confirmed before the
-  release is called complete (see release checklist in the final report).
+- CI: the first two gated runs (commits 0d7a284, 6dc4dce) failed on T16
+  (axe contrast — see bug 6 below). The fix commit d8b92c1 produced
+  run #8 on 29 Nov 2026, 09:05 IST: **quality succeeded (1m 4s),
+  deploy succeeded (10s), e2e 22/22 in CI** —
+  https://github.com/Sandy9599/connecting/actions/runs/46221024115.
+  Live verification after that deploy: all 12 routes return HTTP 200,
+  unknown slug returns 404, per-route titles/canonicals confirmed
+  (Louis, Remedica checked in the served HTML).
 - Lighthouse mobile scores were measured on this shared VM, not on a
   reference device; treat them as indicative, not as a device guarantee.
 - External-link verdicts rely on curl + search-index crawls for the
