@@ -116,6 +116,9 @@ test("T15 tablet and desktop layouts render", async ({ page }) => {
 test("T16 accessibility: no serious/critical axe violations on home, profile, about", async ({ page }) => {
   for (const url of ["./", "companies/louis-plc", "about"]) {
     await page.goto(url);
+    // Let the entrance motion settle before scanning: axe measures the
+    // colours actually rendered at scan time.
+    await page.waitForTimeout(700);
     const results = await new AxeBuilder({ page }).analyze();
     const serious = results.violations.filter((v) => v.impact === "serious" || v.impact === "critical");
     expect(serious, `${url}: ${JSON.stringify(serious.map((v) => v.id))}`).toEqual([]);

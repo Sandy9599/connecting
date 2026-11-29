@@ -41,9 +41,11 @@ export function CompanyMonogram({ name }: { name: string }) {
 
 export function CompanyCard({ company }: { company: Company }) {
   const reduceMotion = useReducedMotion();
+  // Transform-only: see Hero — opacity animation drops link contrast
+  // mid-fade below 4.5:1 (axe T16 failure in CI).
   const fade = reduceMotion
     ? {}
-    : { initial: { opacity: 0, y: 8 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.35 } };
+    : { initial: { y: 8 }, animate: { y: 0 }, transition: { duration: 0.35 } };
   return (
     <motion.article className="card" {...fade}>
       <div className="card-top">

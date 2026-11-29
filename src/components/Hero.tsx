@@ -5,7 +5,9 @@ import { companies, LAST_CHECKED } from "../lib/companies";
 /** Editorial hero: dark ink panel, local network motif, truthful facts strip. */
 export function Hero() {
   const reduceMotion = useReducedMotion();
-  const fade = reduceMotion ? {} : { initial: { opacity: 0, y: 10 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.45 } };
+  // Transform-only entrance motion: animating opacity would drop text
+  // contrast below 4.5:1 mid-fade (axe caught this in CI, T16).
+  const fade = reduceMotion ? {} : { initial: { y: 10 }, animate: { y: 0 }, transition: { duration: 0.45 } };
   return (
     <motion.section className="hero" aria-labelledby="hero-heading" {...fade}>
       <svg className="hero-motif" viewBox="0 0 600 220" aria-hidden="true" focusable="false">
